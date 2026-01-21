@@ -1,0 +1,44 @@
+SELECT DATE_SUB("2017-06-15", INTERVAL 1 DAY); 
+
+DATE_SUB(date, INTERVAL value interval)
+
+
+today's date + INTERVAL and -days DAY
+
+
+----
+
+SELECT Expense_name AS item_name, Expense_Description AS item_description, 'Expense' AS type, AddTime FROM expense UNION SELECT Income_name AS item_name, Income_Description AS item_description, 'Income' AS type, AddTime FROM income ORDER BY AddTime DESC LIMIT 3;
+
+
+
+select Expense_name as name, Expense_Description as description,Expense_Amount as Amount, ,'Expense' as Type ,AddTime,Category from expense as e union select Income_name as name, Income_Description as description ,Income_Amount as Amount,'Income' as Type ,AddTime,Category from income as i where userid=1 order by AddTime desc limit 3
+
+
+
+
+//for getting the expenseand income for year chart
+
+1.SELECT Expense_Amount, 0 AS Income_Amount, Expense_Date AS Date FROM expense UNION SELECT 0 AS Expense_Amount, Income_Amount, Income_Date AS Date FROM income ORDER BY Date desc;
+
+
+
+
+2.SELECT
+    e.Date,
+    COALESCE(SUM(e.Amount), 0) AS Expense_Amount,
+    COALESCE(SUM(i.Amount), 0) AS Income_Amount
+FROM (
+    SELECT Expense_Date AS Date, SUM(Expense_Amount) AS Amount
+    FROM expense
+    where userid=1
+    GROUP BY Expense_Date
+) e
+LEFT JOIN (
+    SELECT Income_Date AS Date, SUM(Income_Amount) AS Amount
+    FROM income
+    where userid=1
+    GROUP BY Income_Date
+) i ON e.Date = i.Date
+GROUP BY e.Date
+ORDER BY e.Date DESC;

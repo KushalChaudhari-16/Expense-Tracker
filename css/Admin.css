@@ -1,0 +1,28 @@
+.mainblock{
+    background-color: violet;
+}
+body{
+    height: 100%;
+    width: 100%;
+    /* background-color: violet; */
+}
+.card{
+    border:1px solid purple;
+    /* box-shadow: 1px 1px 100px 1px black; */
+    /* background-color: blue;   */
+    padding: 0;
+}
+
+.recent
+{
+border: 2px solid orange;
+margin-bottom: 10px;
+
+}
+select{
+    width:200px;
+    height: 40px;
+}
+.detail-card{
+    background-color: #fcc0ff;   
+}
